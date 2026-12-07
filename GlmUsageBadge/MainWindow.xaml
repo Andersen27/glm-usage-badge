@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Window
+    x:Class="GlmUsageBadge.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:GlmUsageBadge.Controls"
+    xmlns:ex="using:WinUIEx"
+    Title="GLM Usage Badge"
+    Closed="OnWindowClosed">
+
+    <Window.SystemBackdrop>
+        <ex:TransparentTintBackdrop />
+    </Window.SystemBackdrop>
+
+    <controls:BadgeControl x:Name="Badge" />
+</Window>

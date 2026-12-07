@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="GlmUsageBadge.Controls.BadgeControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:GlmUsageBadge.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="48"
+    d:DesignWidth="126"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <MenuFlyout x:Key="BadgeMenu" Opening="OnMenuOpening">
+            <MenuFlyoutItem
+                x:Name="OpenWithWindowsItem"
+                Click="OnOpenWithWindowsClick"
+                Text="Open with Windows: off" />
+            <MenuFlyoutItem Click="OnUnauthorizeClick" Text="Unauthorize" />
+            <MenuFlyoutItem Click="OnExitClick" Text="Exit" />
+        </MenuFlyout>
+    </UserControl.Resources>
+
+    <Grid
+        Background="Transparent"
+        ContextFlyout="{StaticResource BadgeMenu}"
+        PointerEntered="OnPointerEntered"
+        PointerExited="OnPointerExited"
+        Tapped="OnTapped">
+        <Border
+            x:Name="HoverHighlight"
+            Margin="0,8"
+            Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+            CornerRadius="4"
+            Opacity="0" />
+        <StackPanel
+            x:Name="IndicatorsPanel"
+            Padding="8,0"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Orientation="Horizontal"
+            SizeChanged="OnIndicatorsPanelSizeChanged"
+            Spacing="8">
+            <controls:Indicator x:Name="FiveHourIndicator" />
+            <controls:Indicator x:Name="WeeklyIndicator" />
+        </StackPanel>
+        <Image
+            x:Name="BadgeIcon"
+            Width="16"
+            Height="16"
+            Margin="0,0,8,0"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Center"
+            Source="ms-appx:///Assets/BadgeIcon.png" />
+    </Grid>
+</UserControl>

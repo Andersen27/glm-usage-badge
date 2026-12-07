@@ -1,0 +1,15 @@
+# Everything is ignored unless it is un-ignored below.
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/GLOSSARY.md
+!/docs/
+!/GlmUsageBadge/
+
+bin/
+obj/
+publish/
+.vs/
+*.user
+launchSettings.json
