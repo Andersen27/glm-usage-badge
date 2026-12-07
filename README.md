@@ -1,6 +1,6 @@
 <div align="center">
 
-# GLM Usage Badge
+<h1><img src="docs/app_icon.png" height="36" align="absmiddle" alt="">&nbsp; GLM Usage Badge</h1>
 
 **Your remaining Z.ai GLM Coding Plan quota, right on the Windows 11 taskbar.**
 
