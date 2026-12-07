@@ -15,7 +15,8 @@
 ## Features
 
 - Two ring indicators: the remaining share of the **5-hour limit** (blue) and the **weekly limit** (green).
-- A **left click** switches between the indicators and a compact icon. The choice is remembered across restarts.
+- **Authorize** with a left click on the badge: paste an API key in the window that opens, and it is verified with Z.ai and stored.
+- A **left click** then switches between the indicators and a compact icon. In icon mode nothing is polled, for when you are not using the model. The choice is remembered across restarts.
 - A **right click** opens the menu: **Open with Windows** (start at sign-in, off by default), **Unauthorize** (deletes the stored API key) and **Exit**.
 - When Z.ai cannot be reached, the last values stay and the rings turn gray.
 
