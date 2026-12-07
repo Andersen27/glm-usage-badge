@@ -1,54 +1,57 @@
+<div align="center">
+
 # GLM Usage Badge
 
-A badge for the Windows 11 taskbar that shows how much of a Z.ai GLM Coding Plan is still available: the 5-hour limit and the weekly limit.
+**Your remaining Z.ai GLM Coding Plan quota, right on the Windows 11 taskbar.**
 
-The badge sits right before the notification area and behaves like a system indicator.
+<img src="docs/badge_preview.png" width="448" alt="GLM Usage Badge in the Windows 11 taskbar, with a tooltip reading “GLM Usage: 5h - 82% · week - 54%” above two ring indicators">
+
+[![Version](https://img.shields.io/badge/version-1.0-4099FF)](../../releases)
+[![Windows 11](https://img.shields.io/badge/Windows%2011-26100%2B-6E7681)](#get-started)
+[![License: MIT](https://img.shields.io/badge/license-MIT-46BF72)](LICENSE)
+
+</div>
 
 ## Features
 
-- Two ring indicators with the remaining share of the 5-hour limit (blue) and the weekly limit (green).
-- A left click switches between the indicators and the badge icon. The mode is remembered across restarts.
+- Two ring indicators: the remaining share of the **5-hour limit** (blue) and the **weekly limit** (green).
+- A **left click** switches between the indicators and a compact icon. The choice is remembered across restarts.
+- A **right click** opens the menu: **Open with Windows** (start at sign-in, off by default), **Unauthorize** (deletes the stored API key) and **Exit**.
 - When Z.ai cannot be reached, the last values stay and the rings turn gray.
-- A right click opens the menu with **Open with Windows**, **Unauthorize**, which deletes the stored API key, and **Exit**.
-- **Open with Windows** makes the badge start at sign-in. It is off by default, and the menu shows its current state. Task Manager shows the same switch, so the badge can be disabled there as well.
 
-## Requirements
+## Get started
 
-- Windows 11, build 26100 or later, with a horizontal taskbar (at the bottom or top).
-- .NET 10 SDK to build.
+Requires Windows 11 build 26100 or later, with a horizontal taskbar.
 
-## Usage
+1. Download `GlmUsageBadge.exe` from the [Releases](../../releases) page.
+2. Run it. It is a single self-contained file: no installer, no runtime to install. The first start unpacks the runtime into `%TEMP%\.net` and takes a few seconds.
+3. Click the badge and paste an API key of your GLM Coding Plan. You can create one in the [Z.ai console](https://z.ai/manage-apikey/apikey-list).
 
-On the first start the badge shows the badge icon. Click it and paste an API key of your GLM Coding Plan. You can create one in the [Z.ai console](https://z.ai/manage-apikey/apikey-list). The key is stored in Windows Credential Manager.
+The badge sits right before the notification area. Usage is polled every 30 seconds while it is changing and every 60 seconds when it stays the same.
 
-Usage is polled every 30 seconds while it is changing, and every 60 seconds when it stays the same. Nothing is polled while the badge shows the badge icon.
+## Privacy
 
-## Build and run
+- The API key is stored in **Windows Credential Manager**.
+- It is sent only to `api.z.ai`, to read the quota.
+- It is never written to the log.
+- Settings and the log are kept in `%LOCALAPPDATA%\GlmUsageBadge`.
 
-```
-dotnet run --project GlmUsageBadge
-```
+## Build from source
 
-## Publish
+Requires the .NET 10 SDK.
 
-The published app is a single `GlmUsageBadge.exe`. It needs neither the .NET runtime nor the Windows App SDK runtime to be installed and can be placed anywhere.
-
-```
+```sh
 dotnet publish GlmUsageBadge -c Release -r win-x64 --self-contained -o publish
 ```
 
-The result is the single file `publish\GlmUsageBadge.exe`. The first start unpacks the runtime into `%TEMP%\.net`, which takes a few seconds.
+The result is the single file `publish\GlmUsageBadge.exe`. To run without publishing, use `dotnet run --project GlmUsageBadge`.
 
 ## Limitations
 
-- The badge is hosted next to the notification area. Windows offers no supported way to place custom content inside the notification area itself.
+- The badge is hosted next to the notification area: Windows offers no supported way to place custom content inside it.
 - The quota endpoint is not part of the public Z.ai API and may change without notice.
 - A vertical taskbar is not supported.
 
-## Files
-
-The app keeps its state in `%LOCALAPPDATA%\GlmUsageBadge`: `mode.txt` with the selected mode and `log.txt` with the trace of the network requests.
-
 ## License
 
-MIT
+[MIT](LICENSE)
